@@ -26,23 +26,6 @@
     el.dataset.fb = "1";
     el.src = local;
   };
-  // iPhone/Safari: videos only play inline and autoplay when they are muted AND carry the playsinline
-  // attribute. React drops the lowercase "playsInline" prop and does not write "muted" as an attribute,
-  // so set both directly on the element (vref) and start playback where the video should autoplay (vplay).
-  const vref = (el) => {
-    if (!el) return;
-    el.muted = true;
-    el.defaultMuted = true;
-    el.setAttribute("muted", "");
-    el.setAttribute("playsinline", "");
-    el.setAttribute("webkit-playsinline", "");
-  };
-  const vplay = (el) => {
-    if (!el) return;
-    vref(el);
-    const p = el.play && el.play();
-    if (p && p.catch) p.catch(() => {});
-  };
   // Lazy-loaded image with Cloudinary first and local fallback; fills its parent like a CSS cover background.
   const Pic = ({ src, w, alt, cls, eager }) =>
     html`<img
@@ -413,7 +396,7 @@
     return html`<div class="vf">
       <${Wash}
         n=${n}
-      />${src ? html`<video ref=${vplay} src=${src} autoPlay muted loop playsInline></video>` : null}${cap ? html`<span class="cap">${cap}</span>` : null}${tag === false ? null : html`<span class="tag">DEMO REEL</span>`}
+      />${src ? html`<video src=${src} autoplay muted loop playsinline></video>` : null}${cap ? html`<span class="cap">${cap}</span>` : null}${tag === false ? null : html`<span class="tag">DEMO REEL</span>`}
       <div class="pbar"><i></i></div>
     </div>`;
   }
@@ -1511,11 +1494,10 @@
             ${(activeIdx === i ||
           i === (activeIdx + 1) % STAGE_DATA.length)
           ? html`<video
-                  ref=${vref}
                   src=${cdn(st.src)}
                   onError=${fb(st.src)}
                   muted
-                  playsInline
+                  playsinline
                   preload=${activeIdx === i ? "auto" : "none"}
                   autoPlay=${activeIdx === i}
                   onLoadedData=${(e) => {
@@ -1611,7 +1593,6 @@
           <div class="hero-car-showcase">
             <div class="hero-car-glow"></div>
             <video
-              ref=${vplay}
               poster="assets/hero-poster.webp"
               src=${cdn("assets/hero-car-loop.mp4")}
               onError=${fb("assets/hero-car-loop.mp4")}
@@ -1622,7 +1603,7 @@
               autoPlay
               muted
               loop
-              playsInline
+              playsinline
               preload="metadata"
               aria-label="Ocean Car Care Porsche detailing video"
             ></video>
@@ -1791,7 +1772,7 @@
       x.t === "media"
         ? html`<div class=${"gallery-media-frame" + (big ? " large" : "")}>
             ${x.type === "video"
-            ? html`<video ref=${big ? vplay : vref} src=${cdn(x.src) + (big ? "" : "#t=0.1")} onError=${fb(x.src)} controls=${big} autoPlay=${big} muted playsInline preload="metadata"></video>`
+            ? html`<video src=${cdn(x.src) + (big ? "" : "#t=0.1")} onError=${fb(x.src)} controls=${big} autoPlay=${big} muted playsinline preload="metadata"></video>`
             : html`<img src=${cdn(x.src, big ? 1600 : 800)} onError=${fb(x.src)} alt=${x.c} loading="lazy" decoding="async" />`}
           </div>`
         : x.t === "v"
