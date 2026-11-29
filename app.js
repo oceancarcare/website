@@ -1348,12 +1348,62 @@
   }
 
 
+  // One stage-card video. It always has a poster frame behind it (no blank cards), plays when the card is
+  // active, and shows a "Tap to play" button if the browser (e.g. iPhone in Low Power Mode) blocks autoplay.
+  function StageVideo({ st, mounted, active, onEnded }) {
+    const ref = useRef(null);
+    const [blocked, setBlocked] = useState(false);
+    const poster = st.src.replace("/clips/", "/posters/").replace(/\.mp4$/i, ".webp");
+
+    useEffect(() => {
+      const v = ref.current;
+      if (!v) return;
+      if (active) {
+        vref(v);
+        const p = v.play();
+        if (p && p.catch) p.catch(() => setBlocked(true));
+      } else {
+        v.pause();
+        try { v.currentTime = 0; } catch (e) {}
+        setBlocked(false);
+      }
+    }, [active, mounted]);
+
+    const tapPlay = () => {
+      const v = ref.current;
+      if (!v) return;
+      vref(v);
+      const p = v.play();
+      if (p && p.then) p.then(() => setBlocked(false)).catch(() => {});
+    };
+
+    return html`<img class="cinema-poster" src=${poster} alt="" decoding="async" />
+      ${mounted
+        ? html`<video
+            ref=${(el) => { ref.current = el; vref(el); }}
+            src=${cdn(st.src)}
+            poster=${poster}
+            onError=${fb(st.src)}
+            onPlaying=${() => setBlocked(false)}
+            onEnded=${active ? onEnded : undefined}
+            muted
+            playsInline
+            preload=${active ? "auto" : "metadata"}
+            aria-label=${"Detailing process: " + st.tag.toLowerCase()}
+          ></video>`
+        : null}
+      ${active && blocked
+        ? html`<button class="cinema-play" onClick=${tapPlay} aria-label="Play video">
+            <span>▶</span> Tap to play
+          </button>`
+        : null}`;
+  }
+
   function Stages() {
     const sequenceRef = useRef(null);
     const [activeIdx, setActiveIdx] = useState(0);
     const [slamming, setSlamming] = useState(false);
 
-    // Keep the next video ready before the current one ends.
     useEffect(() => {
       const nextIdx = (activeIdx + 1) % STAGE_DATA.length;
       const nextSrc = STAGE_DATA[nextIdx].src;
@@ -1488,29 +1538,12 @@
           aria-label=${"Stage " + st.idx + ": " + st.tag.toLowerCase()}
         >
           <div class="cinema-footage">
-            ${(activeIdx === i ||
-          i === (activeIdx + 1) % STAGE_DATA.length)
-          ? html`<video
-                  ref=${vref}
-                  src=${cdn(st.src)}
-                  onError=${fb(st.src)}
-                  muted
-                  playsInline
-                  preload=${activeIdx === i ? "auto" : "none"}
-                  autoPlay=${activeIdx === i}
-                  onLoadedData=${(e) => {
-              if (activeIdx === i) {
-                e.currentTarget.play().catch(() => { });
-              }
-            }}
-                  onEnded=${activeIdx === i
-              ? () =>
-                goToStage((i + 1) % STAGE_DATA.length)
-              : undefined}
-                  aria-label=${"Detailing process: " +
-            st.tag.toLowerCase()}
-                ></video>`
-          : null}
+            <${StageVideo}
+              st=${st}
+              mounted=${activeIdx === i || i === (activeIdx + 1) % STAGE_DATA.length}
+              active=${activeIdx === i}
+              onEnded=${() => goToStage((i + 1) % STAGE_DATA.length)}
+            />
           </div>
 
           <div class="cinema-shade"></div>
