@@ -785,26 +785,6 @@
       />
     </svg>`;
   }
-  function CTA({ go }) {
-    return html`<section class="w sec">
-      <div class="cta rv">
-        <div class="cc"><${CarSvg} t="coupe" c="Blue" /></div>
-        <span class="eb">Ready when you are</span>
-        <h2>Fall in love with <span class="bl">your car.</span></h2>
-        <p class="lead">Book a slot or message us on WhatsApp.</p>
-        <div class="row">
-          <button class="b p" onClick=${() => go("contact")}>Book now →</button
-          ><a
-            class="b g"
-            href=${wa("Hi Ocean Car Care, I would like to book a service.")}
-            target="_blank"
-            rel="noopener"
-            ><${WaI} />WhatsApp</a
-          >
-        </div>
-      </div>
-    </section>`;
-  }
   const LINE = [
     ["coupe", "Blue"],
     ["suv", "Black"],
@@ -1688,7 +1668,6 @@
           </button>
         </div>
       </section>
-      <${CTA} go=${go} />
     </div>`;
   }
   function Services({ go, pick }) {
@@ -1718,7 +1697,6 @@
           </button>
         </div>
       </section>
-      <${CTA} go=${go} />
     </div>`;
   }
   const key = (x) => x.t + (x.name || x.k || x.n || (x.a && x.a.join(""))) + x.c;
@@ -1857,7 +1835,6 @@
             </div>`
         : null
       }
-      <${CTA} go=${go} />
     </div>`;
   }
   function About({ go }) {
@@ -1923,7 +1900,6 @@
           </article>
         </div>
       </section>
-      <${CTA} go=${go} />
     </div>`;
   }
   function ServiceDetail({ k, go, book }) {
@@ -2257,11 +2233,6 @@
           <nav class="tabs" aria-label="Pages">
             ${PAGES.map((p) => html`<button key=${p[0]} class=${page === p[0] || (page === "service" && p[0] === "services") ? "on" : ""} onClick=${() => go(p[0])}>${p[1]}</button>`)}
           </nav>
-          <div class="ac">
-            <button class="b p sm" onClick=${() => go("contact")}>
-              Book now
-            </button>
-          </div>
         </div>
       </header>
       <main key=${page}>${V}</main>
