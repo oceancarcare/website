@@ -4212,3 +4212,16 @@ h2,
 h3:not(.cinema-title) {
   line-height: 1.15;
 }
+
+/* Retro display serif headings (Caprasimo, the closest free match to Marine Sikona).
+   Excludes the stage card titles (.cinema-title). Colours unchanged. */
+h1,
+h2,
+h3:not(.cinema-title),
+.hero-title {
+  font-family: "Caprasimo", "Abril Fatface", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
