@@ -4335,3 +4335,12 @@ h3:not(.cinema-title),
     grid-template-columns: 1fr;
   }
 }
+
+.svc-intro {
+  max-width: 52em;
+  margin: 0 0 8px;
+}
+.svc-intro p {
+  margin: 0 0 12px;
+  color: var(--mu);
+}

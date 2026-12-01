@@ -128,10 +128,36 @@
       d: "Interior treatment that removes 99% of bacteria.",
       c: ["Bacteria-free", "Hygiene care"],
       long: [
-        "A deep interior treatment for a cleaner, fresher and more hygienic cabin. We clean and treat seats, carpets, trim and the touch points you use every day, targeting the bacteria and odours that build up inside a car.",
-        "The result is a cabin that looks, feels and smells clean, which is especially useful for families, frequent travellers and shared vehicles.",
+        "You spend hours inside your car every week, and the cabin collects far more than dust: crumbs, sweat, spilled drinks and the bacteria that come with them. Our interior treatments clean every surface in depth and leave the cabin fresh, hygienic and comfortable.",
+        "We work through the seats, carpets, mats, door panels, dashboard and the touch points you use every day, choosing a method that suits each material, whether fabric, leather, plastic or vinyl.",
+        "Families, frequent travellers and shared vehicles benefit the most, but any car feels better after a proper interior reset.",
       ],
-      pts: ["Deep clean of seats, carpets, mats and trim", "Germ-clean treatment on high-touch surfaces", "Odour removal and a fresh cabin", "Safe for all interior materials"],
+      pts: ["Deep clean of seats, carpets, mats and trim", "Germ-clean treatment on high-touch surfaces", "Odour removal for a fresh cabin", "Methods matched to fabric, leather and vinyl"],
+      heading2: "Our interior treatments",
+      treatments: [
+        {
+          t: "Deep Interior Cleaning",
+          d: "Seats, carpets, mats and panels are cleaned in detail, lifting stains, dust and built-up dirt from every corner.",
+          img: "assets/services/interior/deep-clean.webp",
+        },
+        {
+          t: "Germ Clean Treatment",
+          d: "A treatment for the surfaces you touch most, designed to remove 99% of bacteria and leave the cabin hygienic.",
+          img: "assets/services/interior/germ-clean.webp",
+        },
+        {
+          t: "Interior Enrichment",
+          d: "Seats, trim and the dashboard are refreshed and conditioned so the cabin feels richer and looks closer to new.",
+          img: "assets/services/interior/enrichment.webp",
+        },
+        {
+          t: "Floor Lamination",
+          d: "Neat leather or vinyl lamination for the floor, giving a clean finish that is easy to look after.",
+          img: "assets/services/interior/floor-lamination.webp",
+        },
+      ],
+      gallery: ["assets/services/interior/gallery-1.webp", "assets/services/interior/gallery-2.webp"],
+      closing: "Tell us what bothers you most, whether it is smells, stains or tired seats, and we will plan the right treatment.",
     },
     {
       k: "Paint Protection Film (PPF)",
@@ -140,10 +166,36 @@
       d: "Paint restoration and protection treatments, done by hand.",
       c: ["Restoration", "Protection"],
       long: [
-        "Paint Protection Film is a clear, durable layer applied over your paint to guard it against stone chips, scratches, bug splatter and everyday wear. It keeps the original paint underneath in better condition.",
-        "Each panel is prepared and fitted by hand, so the film sits cleanly and the finish stays smooth and clear.",
+        "Paint protection film is a clear, tough layer fitted over your car's paint. It takes the hits from stone chips, light scratches, insects and road grime, so the paint underneath stays in better condition.",
+        "Each panel is prepared and fitted by hand for a smooth, clear finish with tidy edges, so the film protects the car without changing how it looks.",
+        "It is a smart choice for new cars, for cars you plan to keep, and for anyone who wants to protect resale value.",
       ],
-      pts: ["Protection against stone chips and light scratches", "Clear film that keeps your original paint colour", "Hand-fitted panel by panel", "Helps preserve resale value"],
+      pts: ["Protection against stone chips and light scratches", "Clear film that keeps the original paint colour", "Hand-fitted panel by panel", "Helps preserve resale value"],
+      heading2: "Protection options",
+      treatments: [
+        {
+          t: "Full Body Protection",
+          d: "Every painted panel is covered, for the most complete protection against chips and scratches.",
+          img: "assets/services/ppf/full-body.webp",
+        },
+        {
+          t: "Front-End Package",
+          d: "The bonnet, bumper, mirrors and headlight areas, which take the most impact on the road.",
+          img: "assets/services/ppf/front-end.webp",
+        },
+        {
+          t: "Selected Panels",
+          d: "Protect only the areas you choose, such as door edges, the boot sill or door handle recesses.",
+          img: "assets/services/ppf/selected-panels.webp",
+        },
+        {
+          t: "Paint Prep & Aftercare",
+          d: "We prepare the paint before fitting and guide you on how to look after the film afterwards.",
+          img: "assets/services/ppf/prep-aftercare.webp",
+        },
+      ],
+      gallery: ["assets/services/ppf/gallery-1.webp", "assets/services/ppf/gallery-2.webp"],
+      closing: "Tell us how you drive and where you park, and we will suggest the coverage that gives you the best value.",
     },
     {
       k: "Anti Corrosion Treatments",
@@ -152,10 +204,36 @@
       d: "A protective coat against rust and corrosion.",
       c: ["Underbody", "Corrosion defence"],
       long: [
-        "The underbody and hidden areas of a car face constant moisture, salt air and road debris. Our anti corrosion treatment applies a protective coat that helps shield the metal from rust and corrosion.",
-        "It is a worthwhile protection for cars driven in humid, coastal or rainy conditions, and it helps keep the underside in good shape for longer.",
+        "Moisture, humid coastal air, monsoon rain and road debris all attack the metal underneath a car. Over time that leads to rust, which is costly to repair and hard to stop once it starts.",
+        "Our anti corrosion treatment cleans and prepares the underbody and exposed metal, then applies a protective coat that shields it from water and corrosion.",
+        "It is especially worthwhile in wet, humid conditions, and it works best when done early, before rust begins.",
       ],
       pts: ["Underbody cleaning and preparation", "Protective anti corrosion coat on exposed metal", "Defence against moisture and road debris", "Helps extend the life of the underbody"],
+      heading2: "Our protection steps",
+      treatments: [
+        {
+          t: "Underbody Cleaning & Preparation",
+          d: "Mud, grime and loose dirt are removed so the coating can bond properly to clean metal.",
+          img: "assets/services/anti-corrosion/underbody-prep.webp",
+        },
+        {
+          t: "Underbody Protective Coating",
+          d: "A protective layer is applied across the underside to keep out moisture and road debris.",
+          img: "assets/services/anti-corrosion/underbody-coating.webp",
+        },
+        {
+          t: "Wheel Arches & Chassis",
+          d: "Wheel arches and exposed chassis sections, which face constant water and stone spray, get extra attention.",
+          img: "assets/services/anti-corrosion/wheel-arches.webp",
+        },
+        {
+          t: "Rust Check",
+          d: "We look over the underside for early signs of rust, so problems are caught before they spread.",
+          img: "assets/services/anti-corrosion/rust-check.webp",
+        },
+      ],
+      gallery: ["assets/services/anti-corrosion/gallery-1.webp", "assets/services/anti-corrosion/gallery-2.webp"],
+      closing: "Whether your car is new or a few years old, ask us what the underside needs and we will advise you honestly.",
     },
     {
       k: "Sun Film Protection",
@@ -164,10 +242,36 @@
       d: "Heat and UV protection for a cooler, more comfortable cabin.",
       c: ["Heat rejection", "UV protection"],
       long: [
-        "Automotive sun films are fitted to your windows to cut heat, glare and harmful UV rays. The cabin stays cooler and more comfortable, and your seats and dashboard are protected from fading.",
+        "Strong sun heats a parked car quickly, fades the interior and strains your eyes while you drive. Automotive sun film is fitted to the glass to cut heat, glare and harmful UV rays, so the cabin stays cooler and more comfortable.",
         "Films are cut and fitted carefully for a clean, bubble-free finish, and the range lets you choose the level of tint you prefer.",
+        "We can also help you pick a film that fits the local rules on how dark window tint may be.",
       ],
       pts: ["Reduces heat and glare inside the cabin", "Blocks harmful UV rays", "Helps protect the interior from fading", "Neat, precise fitting on every window"],
+      heading2: "Film options",
+      treatments: [
+        {
+          t: "Heat Rejection Film",
+          d: "Reduces the heat entering the cabin, so the car cools down faster and the air conditioning works less hard.",
+          img: "assets/services/sun-film/heat-rejection.webp",
+        },
+        {
+          t: "UV Protection",
+          d: "Blocks harmful UV rays that fade dashboards and seats and are tough on skin during long drives.",
+          img: "assets/services/sun-film/uv-protection.webp",
+        },
+        {
+          t: "Glare Reduction & Privacy",
+          d: "Softens glare from the sun and headlights and adds privacy, with tint levels to suit your taste.",
+          img: "assets/services/sun-film/glare-privacy.webp",
+        },
+        {
+          t: "Precision Fitting",
+          d: "Every window is measured and fitted neatly, for a clean edge and a smooth finish.",
+          img: "assets/services/sun-film/precision-fitting.webp",
+        },
+      ],
+      gallery: ["assets/services/sun-film/gallery-1.webp", "assets/services/sun-film/gallery-2.webp"],
+      closing: "Tell us how dark you would like the film and we will show you the options available.",
     },
     {
       k: "Interior Enrichment",
@@ -1693,6 +1797,14 @@
         />
         <div class="g3">
           ${SV.slice(0, 3).map((s, i) => html`<${Card} key=${s.k} s=${s} i=${i} pick=${pick} />`)}
+        </div>
+        <div class="svc-intro rv">
+          <p>
+            Whether your car needs a quick refresh or long-term protection, our Kozhikode studio has a treatment for it. We look after the outside with washing, polishing and coatings, the inside with deep cleaning and germ treatments, and the finer points in between, from paint protection film and sun film to underbody protection. Every job is done by hand, with products we know and trust.
+          </p>
+          <p>
+            Not sure where to start? Choose a service below to see what it includes, or message us on WhatsApp and we will suggest the right treatment for your car.
+          </p>
         </div>
         <p class="brand-note rv">
           We proudly feature <strong>3M India products</strong> across our
