@@ -43,6 +43,22 @@
     const p = el.play && el.play();
     if (p && p.catch) p.catch(() => {});
   };
+  // Image slot: Cloudinary first, then the local file; if neither exists yet it shows an empty placeholder box.
+  const Slot = ({ src, w, alt, cls }) => {
+    const [failed, setFailed] = useState(false);
+    if (failed) return html`<div class=${"slot-empty " + (cls || "")} role="img" aria-label=${alt || "Image coming soon"}><span>Image coming soon</span></div>`;
+    return html`<img
+      class=${"slot-img " + (cls || "")}
+      src=${cdn(src, w)}
+      alt=${alt || ""}
+      loading="lazy"
+      decoding="async"
+      onError=${(e) => {
+        const el = e.currentTarget;
+        if (!el.dataset.fb) { el.dataset.fb = "1"; el.src = src; } else { setFailed(true); }
+      }}
+    />`;
+  };
   // Lazy-loaded image with Cloudinary first and local fallback; fills its parent like a CSS cover background.
   const Pic = ({ src, w, alt, cls, eager }) =>
     html`<img
@@ -74,10 +90,36 @@
       d: "Deep gloss and long-lasting protection for your paint.",
       c: ["Deep gloss", "Hydrophobic"],
       long: [
-        "Our exterior treatments bring out the best in your car's paintwork and then protect it. We start with a thorough wash and decontamination, correct visible swirls and light scratches, and finish with a protective coating that adds depth and gloss.",
-        "Coatings form a hard, slick layer on the paint that helps repel water, dirt and road grime, so the car stays cleaner for longer and is easier to wash.",
+        "Sun, rain, dust and road tar wear on your paint every single day. Our exterior treatments clean it thoroughly, bring back its depth and colour, and then seal it, so your car looks sharp today and keeps that look for longer.",
+        "At our studio in Puthiyangadi, Kozhikode, every exterior job is carried out by hand by trained technicians using professional-grade products, backed by our group's 25+ years of experience with 3M automotive care.",
+        "A typical treatment moves through four stages: wash and decontamination, paint correction and polishing, a protective coating, and a final check of the finish.",
       ],
-      pts: ["Thorough wash and paint decontamination", "Paint correction to reduce swirls and light scratches", "Ceramic, graphene or borophene coating options", "Deep gloss with a water-repellent, easy-to-clean finish"],
+      pts: ["Foam wash and full paint decontamination", "Machine polishing to reduce swirls and light scratches", "Ceramic, graphene or borophene coating options", "Glass polishing with a rain-repellent finish", "Deep gloss with a water-repellent, easy-to-clean surface"],
+      heading2: "Our exterior treatments",
+      treatments: [
+        {
+          t: "Foam Wash & Decontamination",
+          d: "A gentle foam wash lifts loose dirt first. We then remove what washing alone leaves behind, such as tar spots, bonded dust and industrial fallout, so the paint is truly clean before polishing begins.",
+          img: "assets/services/exterior/foam-wash.webp",
+        },
+        {
+          t: "Paint Correction & Polishing",
+          d: "Machine polishing softens swirl marks, light scratches and water spots, restoring clarity and gloss to paint that has turned dull or tired.",
+          img: "assets/services/exterior/paint-correction.webp",
+        },
+        {
+          t: "Ceramic, Graphene & Borophene Coating",
+          d: "A hard, glossy layer that bonds to the paint, repels water and dirt, and makes everyday washing easier. We will help you choose the coating that suits your car and budget.",
+          img: "assets/services/exterior/coating.webp",
+        },
+        {
+          t: "Glass Polishing & Rain Repellent",
+          d: "Water marks and film are polished off windscreens and windows, then a water-beading layer is added so rain slides away and the view stays clearer.",
+          img: "assets/services/exterior/glass-polish.webp",
+        },
+      ],
+      gallery: ["assets/services/exterior/gallery-1.webp", "assets/services/exterior/gallery-2.webp"],
+      closing: "Not sure which treatment is right for your car? Tell us how you use it and we will recommend the best fit. Ask us about packages that combine wash, polish and coating.",
     },
     {
       k: "Interior Treatments",
@@ -1981,6 +2023,24 @@
             </div>
           </div>
         </div>
+        ${s.treatments
+          ? html`<div class="svd-more">
+              <h2 class="svd-h2">${s.heading2 || "What we offer"}</h2>
+              <div class="tr-grid">
+                ${s.treatments.map((t) => html`<article class="tr-card rv" key=${t.t}>
+                  <div class="tr-img"><${Slot} src=${t.img} w=${700} alt=${t.t} /></div>
+                  <h3>${t.t}</h3>
+                  <p>${t.d}</p>
+                </article>`)}
+              </div>
+              ${s.gallery
+                ? html`<div class="tr-gallery">
+                    ${s.gallery.map((g, n) => html`<div class="tr-wide rv" key=${g}><${Slot} src=${g} w=${1000} alt=${s.k + " photo " + (n + 1)} /></div>`)}
+                  </div>`
+                : null}
+              ${s.closing ? html`<p class="svd-closing">${s.closing}</p>` : null}
+            </div>`
+          : null}
         <div class="mid">
           <button class="b" onClick=${() => go("service:" + next.k)}>Next: ${next.k} →</button>
         </div>
