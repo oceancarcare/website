@@ -20,9 +20,9 @@ Open `index.html` in a browser. The site loads its JavaScript libraries and font
 Changes pushed to `main` are deployed by the GitHub Pages workflow.
 
 
-## Gallery admin
+## Assets admin
 
-Open `/admin/` on the GitHub Pages site to manage Gallery media. Sign in with a fine-grained GitHub personal access token scoped to `oceancarcare/website`, with repository Contents read/write permission. The token is kept in browser memory only and is not stored in the site or repository. The admin can browse, preview, upload, replace, delete, and update descriptions for supported media in `assets/gallery/`; Gallery captions are stored in `assets/gallery/gallery.json`.
+Open `/admin/` on the GitHub Pages site to browse and manage supported image and video assets throughout `assets/`. Sign in with a fine-grained GitHub personal access token scoped to `oceancarcare/website`, with repository Contents read/write permission. The token stays in browser memory only. The admin supports AVIF, BMP, GIF, HEIC, HEIF, JPEG, JPG, PNG, SVG, TIF, TIFF, WEBP, MOV, MP4, M4V and WEBM, with a 20 MB browser upload limit. Replacements must keep the existing file extension. Larger files can take longer to upload and can increase page loading time. Gallery descriptions and ordering remain available for direct files in `assets/gallery/` and are stored in `assets/gallery/gallery.json`.
 
 ## Cloudinary media paths
 
