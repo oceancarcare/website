@@ -100,25 +100,25 @@
         {
           t: "Foam Wash & Decontamination",
           d: "A gentle foam wash lifts loose dirt first. We then remove what washing alone leaves behind, such as tar spots, bonded dust and industrial fallout, so the paint is truly clean before polishing begins.",
-          img: "assets/services/exterior/foam-wash.webp",
+          img: "assets/services/exterior/exterior-foam-wash.webp",
         },
         {
           t: "Paint Correction & Polishing",
           d: "Machine polishing softens swirl marks, light scratches and water spots, restoring clarity and gloss to paint that has turned dull or tired.",
-          img: "assets/services/exterior/paint-correction.webp",
+          img: "assets/services/exterior/exterior-paint-correction.webp",
         },
         {
           t: "Ceramic, Graphene & Borophene Coating",
           d: "A hard, glossy layer that bonds to the paint, repels water and dirt, and makes everyday washing easier. We will help you choose the coating that suits your car and budget.",
-          img: "assets/services/exterior/coating.webp",
+          img: "assets/services/exterior/exterior-coating.webp",
         },
         {
           t: "Glass Polishing & Rain Repellent",
           d: "Water marks and film are polished off windscreens and windows, then a water-beading layer is added so rain slides away and the view stays clearer.",
-          img: "assets/services/exterior/glass-polish.webp",
+          img: "assets/services/exterior/exterior-glass-polish.webp",
         },
       ],
-      gallery: ["assets/services/exterior/gallery-1.webp", "assets/services/exterior/gallery-2.webp"],
+      gallery: ["assets/services/exterior/exterior-gallery-1.webp", "assets/services/exterior/exterior-gallery-2.webp"],
       closing: "Not sure which treatment is right for your car? Tell us how you use it and we will recommend the best fit. Ask us about packages that combine wash, polish and coating.",
     },
     {
@@ -138,25 +138,25 @@
         {
           t: "Deep Interior Cleaning",
           d: "Seats, carpets, mats and panels are cleaned in detail, lifting stains, dust and built-up dirt from every corner.",
-          img: "assets/services/interior/deep-clean.webp",
+          img: "assets/services/interior/interior-deep-clean.webp",
         },
         {
           t: "Germ Clean Treatment",
           d: "A treatment for the surfaces you touch most, designed to remove 99% of bacteria and leave the cabin hygienic.",
-          img: "assets/services/interior/germ-clean.webp",
+          img: "assets/services/interior/interior-germ-clean.webp",
         },
         {
           t: "Interior Enrichment",
           d: "Seats, trim and the dashboard are refreshed and conditioned so the cabin feels richer and looks closer to new.",
-          img: "assets/services/interior/enrichment.webp",
+          img: "assets/services/interior/interior-enrichment.webp",
         },
         {
           t: "Floor Lamination",
           d: "Neat leather or vinyl lamination for the floor, giving a clean finish that is easy to look after.",
-          img: "assets/services/interior/floor-lamination.webp",
+          img: "assets/services/interior/interior-floor-lamination.webp",
         },
       ],
-      gallery: ["assets/services/interior/gallery-1.webp", "assets/services/interior/gallery-2.webp"],
+      gallery: ["assets/services/interior/interior-gallery-1.webp", "assets/services/interior/interior-gallery-2.webp"],
       closing: "Tell us what bothers you most, whether it is smells, stains or tired seats, and we will plan the right treatment.",
     },
     {
@@ -176,25 +176,25 @@
         {
           t: "Full Body Protection",
           d: "Every painted panel is covered, for the most complete protection against chips and scratches.",
-          img: "assets/services/ppf/full-body.webp",
+          img: "assets/services/ppf/ppf-full-body.webp",
         },
         {
           t: "Front-End Package",
           d: "The bonnet, bumper, mirrors and headlight areas, which take the most impact on the road.",
-          img: "assets/services/ppf/front-end.webp",
+          img: "assets/services/ppf/ppf-front-end.webp",
         },
         {
           t: "Selected Panels",
           d: "Protect only the areas you choose, such as door edges, the boot sill or door handle recesses.",
-          img: "assets/services/ppf/selected-panels.webp",
+          img: "assets/services/ppf/ppf-selected-panels.webp",
         },
         {
           t: "Paint Prep & Aftercare",
           d: "We prepare the paint before fitting and guide you on how to look after the film afterwards.",
-          img: "assets/services/ppf/prep-aftercare.webp",
+          img: "assets/services/ppf/ppf-prep-aftercare.webp",
         },
       ],
-      gallery: ["assets/services/ppf/gallery-1.webp", "assets/services/ppf/gallery-2.webp"],
+      gallery: ["assets/services/ppf/ppf-gallery-1.webp", "assets/services/ppf/ppf-gallery-2.webp"],
       closing: "Tell us how you drive and where you park, and we will suggest the coverage that gives you the best value.",
     },
     {
@@ -214,25 +214,25 @@
         {
           t: "Underbody Cleaning & Preparation",
           d: "Mud, grime and loose dirt are removed so the coating can bond properly to clean metal.",
-          img: "assets/services/anti-corrosion/underbody-prep.webp",
+          img: "assets/services/anti-corrosion/anti-corrosion-underbody-prep.webp",
         },
         {
           t: "Underbody Protective Coating",
           d: "A protective layer is applied across the underside to keep out moisture and road debris.",
-          img: "assets/services/anti-corrosion/underbody-coating.webp",
+          img: "assets/services/anti-corrosion/anti-corrosion-underbody-coating.webp",
         },
         {
           t: "Wheel Arches & Chassis",
           d: "Wheel arches and exposed chassis sections, which face constant water and stone spray, get extra attention.",
-          img: "assets/services/anti-corrosion/wheel-arches.webp",
+          img: "assets/services/anti-corrosion/anti-corrosion-wheel-arches.webp",
         },
         {
           t: "Rust Check",
           d: "We look over the underside for early signs of rust, so problems are caught before they spread.",
-          img: "assets/services/anti-corrosion/rust-check.webp",
+          img: "assets/services/anti-corrosion/anti-corrosion-rust-check.webp",
         },
       ],
-      gallery: ["assets/services/anti-corrosion/gallery-1.webp", "assets/services/anti-corrosion/gallery-2.webp"],
+      gallery: ["assets/services/anti-corrosion/anti-corrosion-gallery-1.webp", "assets/services/anti-corrosion/anti-corrosion-gallery-2.webp"],
       closing: "Whether your car is new or a few years old, ask us what the underside needs and we will advise you honestly.",
     },
     {
@@ -252,25 +252,25 @@
         {
           t: "Heat Rejection Film",
           d: "Reduces the heat entering the cabin, so the car cools down faster and the air conditioning works less hard.",
-          img: "assets/services/sun-film/heat-rejection.webp",
+          img: "assets/services/sun-film/sun-film-heat-rejection.webp",
         },
         {
           t: "UV Protection",
           d: "Blocks harmful UV rays that fade dashboards and seats and are tough on skin during long drives.",
-          img: "assets/services/sun-film/uv-protection.webp",
+          img: "assets/services/sun-film/sun-film-uv-protection.webp",
         },
         {
           t: "Glare Reduction & Privacy",
           d: "Softens glare from the sun and headlights and adds privacy, with tint levels to suit your taste.",
-          img: "assets/services/sun-film/glare-privacy.webp",
+          img: "assets/services/sun-film/sun-film-glare-privacy.webp",
         },
         {
           t: "Precision Fitting",
           d: "Every window is measured and fitted neatly, for a clean edge and a smooth finish.",
-          img: "assets/services/sun-film/precision-fitting.webp",
+          img: "assets/services/sun-film/sun-film-precision-fitting.webp",
         },
       ],
-      gallery: ["assets/services/sun-film/gallery-1.webp", "assets/services/sun-film/gallery-2.webp"],
+      gallery: ["assets/services/sun-film/sun-film-gallery-1.webp", "assets/services/sun-film/sun-film-gallery-2.webp"],
       closing: "Tell us how dark you would like the film and we will show you the options available.",
     },
     {
@@ -2338,30 +2338,6 @@
         <div class="cp">© 2026 Ocean Car Care · Ocean Car Detailing ZPA</div>
       </div>
     </footer>`;
-  }
-  function ThreeMAd() {
-    const [active, setActive] = useState(0);
-    useEffect(() => {
-      const timer = window.setInterval(() => {
-        setActive((current) => (current + 1));
-      }, 4500);
-      return () => window.clearInterval(timer);
-    }, []);
-    return html`<aside class="three-m-ad" aria-label="3M India car care products">
-      <a class="three-m-ad-link" href=${THREE_M_LINK} target="_blank" rel="noopener noreferrer">
-        <span class="three-m-ad-brand"><span>3M</span> INDIA · CAR CARE</span>
-        <span class="three-m-ad-product">
-          <span class="three-m-ad-image"><img key=${product.src} src=${cdn(product.src, 280)} onError=${fb(product.src)} alt=${product.name} /></span>
-          <span class="three-m-ad-copy">
-            <span class="three-m-ad-kicker">Featured product</span>
-            <strong key=${product.name}>${product.name}</strong>
-            <span class="three-m-ad-cta">Browse more on 3M India <b aria-hidden="true">↗</b></span>
-            <span class="three-m-ad-dots" aria-hidden="true">
-            </span>
-          </span>
-        </span>
-      </a>
-    </aside>`;
   }
   function App() {
     const initSvc = () => {
