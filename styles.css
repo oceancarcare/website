@@ -3604,13 +3604,13 @@ h1,
 }
 
 .svd-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
+  display: flow-root;
 }
 
 .svd-img {
+  float: left;
+  width: calc(50% - 18px);
+  margin: 0 36px 22px 0;
   aspect-ratio: 4 / 3;
   border-radius: 22px;
   background-size: cover;
@@ -3619,17 +3619,15 @@ h1,
 }
 
 .svd-body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: block;
 }
 
 .svd-body h1 {
-  margin: 0;
+  margin: 14px 0 0;
 }
 
 .svd-body p {
-  margin: 0;
+  margin: 14px 0 0;
   color: var(--mu);
 }
 
@@ -3638,11 +3636,11 @@ h1,
 }
 
 .svd-sub {
-  margin: 8px 0 0;
+  margin: 22px 0 0;
 }
 
 .svd-list {
-  margin: 0;
+  margin: 14px 0 0;
   padding-left: 20px;
   color: var(--mu);
   display: grid;
@@ -3650,13 +3648,20 @@ h1,
 }
 
 .svd-actions {
-  margin-top: 8px;
+  margin-top: 22px;
 }
 
 @media (max-width: 760px) {
-  .svd-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
+  .svd-img {
+    float: none;
+    width: 100%;
+    margin: 0 0 22px;
+  }
+
+  .svd-body h1,
+  .svd-body p,
+  .svd-list {
+    margin-top: 14px;
   }
 }
 
