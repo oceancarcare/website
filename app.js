@@ -90,9 +90,9 @@
       d: "Deep gloss and long-lasting protection for your paint.",
       c: ["Deep gloss", "Hydrophobic"],
       long: [
-        "Sun, rain, dust and road tar wear on your paint every single day. Our exterior treatments clean it thoroughly, bring back its depth and colour, and then seal it, so your car looks sharp today and keeps that look for longer.",
-        "At our studio in Puthiyangadi, Kozhikode, every exterior job is carried out by hand by trained technicians using professional-grade products, backed by our group's 25+ years of experience with 3M automotive care.",
-        "A typical treatment moves through four stages: wash and decontamination, paint correction and polishing, a protective coating, and a final check of the finish.",
+        "Looking for professional exterior car detailing in Kozhikode? Ocean Car Care helps restore your vehicle's shine, remove stubborn surface contaminants, and protect its paint. Our exterior treatments are tailored to your car's condition and include careful washing, decontamination, polishing, and protective coatings.",
+        "We provide exterior detailing at our studio in Puthiyangadi, Kozhikode. Whether you drive a sedan, SUV, or luxury car, our team can help you choose a treatment to refresh your vehicle's finish and make it easier to maintain.",
+        "Our exterior services include foam washing and decontamination, paint correction and polishing, ceramic, graphene or borophene coating, and glass polishing with rain repellent. Book an appointment for a clean, glossy finish and protection suited to how you drive.",
       ],
       pts: ["Foam wash and full paint decontamination", "Machine polishing to reduce swirls and light scratches", "Ceramic, graphene or borophene coating options", "Glass polishing with a rain-repellent finish", "Deep gloss with a water-repellent, easy-to-clean surface"],
       heading2: "Our exterior treatments",
