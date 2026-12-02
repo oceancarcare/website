@@ -128,9 +128,9 @@
       d: "Interior treatment that removes 99% of bacteria.",
       c: ["Bacteria-free", "Hygiene care"],
       long: [
-        "You spend hours inside your car every week, and the cabin collects far more than dust: crumbs, sweat, spilled drinks and the bacteria that come with them. Our interior treatments clean every surface in depth and leave the cabin fresh, hygienic and comfortable.",
-        "We work through the seats, carpets, mats, door panels, dashboard and the touch points you use every day, choosing a method that suits each material, whether fabric, leather, plastic or vinyl.",
-        "Families, frequent travellers and shared vehicles benefit the most, but any car feels better after a proper interior reset.",
+        "Looking for professional car interior cleaning in Kozhikode? Ocean Car Care helps keep your vehicle's cabin clean, fresh and comfortable. Our interior treatments include detailed cleaning of seats, carpets, mats, door panels and the surfaces you touch every day.",
+        "At our studio in Puthiyangadi, our team works on built-up dust, stains, food spills and lingering odours, choosing a cleaning method suited to each material, including fabric, leather, plastic and vinyl. We also offer germ-clean treatment for high-touch surfaces and interior enrichment to refresh the cabin.",
+        "Whether you drive a family car, commute every day or spend long hours on the road, we can recommend an interior treatment to suit your vehicle. Our services include deep interior cleaning, germ-clean treatment, interior enrichment and floor lamination, helping your cabin look and feel fresher.",
       ],
       pts: ["Deep clean of seats, carpets, mats and trim", "Germ-clean treatment on high-touch surfaces", "Odour removal for a fresh cabin", "Methods matched to fabric, leather and vinyl"],
       heading2: "Our interior treatments",
