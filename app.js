@@ -2402,7 +2402,7 @@
       );
       document.querySelectorAll(".rv").forEach((el) => io.observe(el));
       return () => io.disconnect();
-    }, [page]);
+    }, [page, svc]);
     const V =
       page === "home"
         ? html`<${Home} go=${go} pick=${pick} />`
