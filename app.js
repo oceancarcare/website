@@ -166,9 +166,9 @@
       d: "Paint restoration and protection treatments, done by hand.",
       c: ["Restoration", "Protection"],
       long: [
-        "Paint protection film is a clear, tough layer fitted over your car's paint. It takes the hits from stone chips, light scratches, insects and road grime, so the paint underneath stays in better condition.",
-        "Each panel is prepared and fitted by hand for a smooth, clear finish with tidy edges, so the film protects the car without changing how it looks.",
-        "It is a smart choice for new cars, for cars you plan to keep, and for anyone who wants to protect resale value.",
+        "Looking for professional Paint Protection Film (PPF) in Kozhikode? Ocean Car Care helps shield your vehicle's paint from stone chips, light scratches, insects and road grime. The clear film protects the original finish while keeping your car's colour and appearance visible.",
+        "At our studio in Puthiyangadi, each panel is prepared and fitted by hand for a smooth finish and neat edges. Choose full-body protection, a front-end package for high-impact areas, or selected panels to suit your car and budget.",
+        "PPF is a practical choice for a new car or any vehicle whose paint you want to preserve. Our team can explain the coverage options and help you choose the protection that fits how and where you drive.",
       ],
       pts: ["Protection against stone chips and light scratches", "Clear film that keeps the original paint colour", "Hand-fitted panel by panel", "Helps preserve resale value"],
       heading2: "Protection options",
