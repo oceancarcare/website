@@ -117,7 +117,6 @@
           img: "assets/services/exterior/exterior-glass-polish.webp",
         },
       ],
-      gallery: ["assets/services/exterior/exterior-gallery-1.webp", "assets/services/exterior/exterior-gallery-2.webp"],
       closing: "Not sure which treatment is right for your car? Tell us how you use it and we will recommend the best fit. Ask us about packages that combine wash, polish and coating.",
     },
     {
@@ -155,7 +154,6 @@
           img: "assets/services/interior/interior-floor-lamination.webp",
         },
       ],
-      gallery: ["assets/services/interior/interior-gallery-1.webp", "assets/services/interior/interior-gallery-2.webp"],
       closing: "Tell us what bothers you most, whether it is smells, stains or tired seats, and we will plan the right treatment.",
     },
     {
@@ -193,7 +191,6 @@
           img: "assets/services/ppf/ppf-prep-aftercare.webp",
         },
       ],
-      gallery: ["assets/services/ppf/ppf-gallery-1.webp", "assets/services/ppf/ppf-gallery-2.webp"],
       closing: "Tell us how you drive and where you park, and we will suggest the coverage that gives you the best value.",
     },
     {
@@ -231,7 +228,6 @@
           img: "assets/services/anti-corrosion/anti-corrosion-rust-check.webp",
         },
       ],
-      gallery: ["assets/services/anti-corrosion/anti-corrosion-gallery-1.webp", "assets/services/anti-corrosion/anti-corrosion-gallery-2.webp"],
       closing: "Ask us to look over your car's underside and recommend a treatment based on its condition and the roads you drive.",
     },
     {
@@ -269,7 +265,6 @@
           img: "assets/services/sun-film/sun-film-precision-fitting.webp",
         },
       ],
-      gallery: ["assets/services/sun-film/sun-film-gallery-1.webp", "assets/services/sun-film/sun-film-gallery-2.webp"],
       closing: "Tell us how you use your car and we will walk you through the available film and tint options, keeping applicable rules in mind.",
     },
     {
@@ -2144,11 +2139,6 @@
                   <p>${t.d}</p>
                 </article>`)}
               </div>
-              ${s.gallery
-                ? html`<div class="tr-gallery">
-                    ${s.gallery.map((g, n) => html`<div class="tr-wide rv" key=${g}><${Slot} src=${g} w=${1000} alt=${s.k + " photo " + (n + 1)} /></div>`)}
-                  </div>`
-                : null}
               ${s.closing ? html`<p class="svd-closing">${s.closing}</p>` : null}
             </div>`
           : null}
