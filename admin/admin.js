@@ -13,8 +13,8 @@
   const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
   const root = document.getElementById("admin-root");
   const state = {
-    token: "", username: "", media: [], directories: [ASSETS_DIR], manifestSha: null,
-    galleryItems: [], filter: "all", uploadDir: ASSETS_DIR, search: "", busy: false,
+    token: "", username: "", media: [], directories: [], manifestSha: null,
+    galleryItems: [], filter: GALLERY_DIR, busy: false,
     arranging: false, originalOrder: [], draggedName: "", status: "", statusType: "",
   };
 
@@ -26,6 +26,7 @@
   const apiPath = (path) => path.split("/").map(encodeURIComponent).join("/");
   const acceptForExtension = (extension) => `.${extension}`;
   const isGalleryFile = (path) => path.startsWith(`${GALLERY_DIR}/`) && path !== MANIFEST && !path.slice(`${GALLERY_DIR}/`.length).includes("/");
+  const isGalleryFolder = (path) => path === GALLERY_DIR || path.startsWith(`${GALLERY_DIR}/`);
   const rawUrl = (path, sha) => `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${apiPath(path)}?v=${encodeURIComponent(sha || "latest")}`;
 
   async function api(path, options = {}) {
@@ -99,8 +100,8 @@
       const record = isGalleryFile(path) ? galleryByName.get(name) || {} : {};
       return { path, name: path.split("/").pop(), sha: file.sha, size: file.size || 0, type: mediaType(path), description: record.description || prettyName(path), preview: rawUrl(path, file.sha) };
     });
-    state.directories = [...dirs].sort((a, b) => a === ASSETS_DIR ? -1 : a.localeCompare(b));
-    if (!state.directories.includes(state.uploadDir)) state.uploadDir = ASSETS_DIR;
+    state.directories = [...dirs].filter((dir) => dir !== ASSETS_DIR).sort((a, b) => a.localeCompare(b));
+    if (!state.directories.includes(state.filter)) state.filter = state.directories.includes(GALLERY_DIR) ? GALLERY_DIR : state.directories[0];
   }
 
   async function saveGalleryManifest(message) {
@@ -122,15 +123,11 @@
     state.statusType = type;
     const target = document.querySelector(".status");
     if (target) { target.textContent = message; target.className = `status ${type}`; }
-    document.querySelectorAll("[data-action], #upload-file, [data-replace-file], #folder-filter, #upload-folder, #asset-search").forEach((control) => { control.disabled = state.busy; });
+    document.querySelectorAll("[data-action], #upload-file, [data-replace-file], #folder-filter").forEach((control) => { control.disabled = state.busy; });
   }
 
   function visibleMedia() {
-    return state.media.filter((item) => {
-      const inFolder = state.filter === "all" || (state.filter === GALLERY_DIR ? isGalleryFile(item.path) : item.path.startsWith(`${state.filter}/`));
-      const matches = !state.search || item.path.toLowerCase().includes(state.search.toLowerCase());
-      return inFolder && matches;
-    });
+    return state.media.filter((item) => state.filter === GALLERY_DIR ? isGalleryFile(item.path) : item.path.startsWith(`${state.filter}/`));
   }
 
   function cardTemplate(item, index) {
@@ -140,7 +137,7 @@
     const gallery = isGalleryFile(item.path);
     const actions = state.arranging ? "" : `<button class="button" data-action="replace">Replace</button>
       <input class="replace-input" type="file" data-replace-file accept="${acceptForExtension(extOf(item.path))}" />
-      <button class="button danger" data-action="delete">Delete</button>`;
+      ${item.path.startsWith(`${GALLERY_DIR}/`) ? `<button class="button danger" data-action="delete">Delete</button>` : ""}`;
     return `<article class="media-card${state.arranging ? " arrange-card" : ""}" data-name="${escapeHtml(item.path)}" draggable="${state.arranging ? "true" : "false"}">
       <div class="preview">${media}</div>
       <div class="file-meta"><span class="file-name" title="${escapeHtml(item.path)}">${escapeHtml(item.path)}</span><span class="type-chip">${escapeHtml(extOf(item.path))}</span></div>
@@ -164,33 +161,28 @@
 
   function renderDashboard() {
     const visible = visibleMedia();
-    const folderOptions = state.directories.map((dir) => `<option value="${escapeHtml(dir)}" ${state.filter === dir ? "selected" : ""}>${escapeHtml(dir === ASSETS_DIR ? "All asset folders" : dir)}</option>`).join("");
-    const uploadOptions = state.directories.map((dir) => `<option value="${escapeHtml(dir)}" ${state.uploadDir === dir ? "selected" : ""}>${escapeHtml(dir)}</option>`).join("");
+    const folderOptions = state.directories.map((dir) => `<option value="${escapeHtml(dir)}" ${state.filter === dir ? "selected" : ""}>${escapeHtml(dir)}</option>`).join("");
     root.innerHTML = `<section class="toolbar"><div><p class="eyebrow">Ocean Car Care · ${escapeHtml(state.username)}</p><h1>Website assets</h1>
-      <p>Browse ${state.media.length} supported images and videos across <code>assets/</code>. Changes are committed to GitHub.</p></div>
+      <p>Manage the images and videos in the selected folder.</p></div>
       <div class="actions">${state.arranging
         ? `<button class="button primary" data-action="done-arrange">Done</button><button class="button" data-action="cancel-arrange">Cancel</button>`
         : `<button class="button" data-action="refresh">Refresh</button>${state.filter === GALLERY_DIR ? `<button class="button" data-action="rearrange" ${visible.length < 2 ? "disabled" : ""}>Rearrange Gallery</button>` : ""}<button class="button" data-action="logout">Log out</button>`}</div></section>
       <p class="status ${escapeHtml(state.statusType)}">${escapeHtml(state.status)}</p>
-      <section class="asset-controls"><label>Browse folder<select id="folder-filter" ${state.busy || state.arranging ? "disabled" : ""}><option value="all" ${state.filter === "all" ? "selected" : ""}>All assets</option>${folderOptions}</select></label>
-        <label>Search path or filename<input id="asset-search" type="search" value="${escapeHtml(state.search)}" placeholder="Search assets…" ${state.busy || state.arranging ? "disabled" : ""} /></label></section>
-      <section class="upload-panel"><div class="upload-copy"><strong>Add an image or video</strong><span>Supported: AVIF, BMP, GIF, HEIC, HEIF, JPG, PNG, SVG, TIF, TIFF, WEBP, MOV, MP4, M4V, WEBM. Max 20 MB per browser upload.</span>
+      <section class="asset-controls"><label>Browse folder<select id="folder-filter" ${state.busy || state.arranging ? "disabled" : ""}>${folderOptions}</select></label></section>
+      ${isGalleryFolder(state.filter) ? `<section class="upload-panel"><div class="upload-copy"><strong>Add an image or video</strong><span>Supported: AVIF, BMP, GIF, HEIC, HEIF, JPG, PNG, SVG, TIF, TIFF, WEBP, MOV, MP4, M4V, WEBM. Max 20 MB per browser upload.</span>
         <span class="loading-note">Larger files can take longer to upload and may also increase page loading time for visitors.</span></div>
-        <label>Save in<select id="upload-folder" ${state.busy || state.arranging ? "disabled" : ""}>${uploadOptions}</select></label>
-        <label class="button primary file-picker">Choose file<input id="upload-file" type="file" accept=".avif,.bmp,.gif,.heic,.heif,.jpeg,.jpg,.png,.svg,.tif,.tiff,.webp,.mov,.mp4,.m4v,.webm" ${state.busy || state.arranging ? "disabled" : ""} /></label></section>
-      <p class="result-count">Showing ${visible.length} of ${state.media.length} files. Replacing a file requires the same extension; for example, WEBM can only be replaced with WEBM.</p>
+        <label class="button primary file-picker">Choose file<input id="upload-file" type="file" accept=".avif,.bmp,.gif,.heic,.heif,.jpeg,.jpg,.png,.svg,.tif,.tiff,.webp,.mov,.mp4,.m4v,.webm" ${state.busy || state.arranging ? "disabled" : ""} /></label></section>` : `<p class="folder-note">Only replacing existing images or videos is available in this folder. Choose a file with the same extension.</p>`}
+      ${state.filter === GALLERY_DIR ? `<p class="result-count">Replacing a file requires the same extension; for example, WEBM can only be replaced with WEBM.</p>` : ""}
       <section class="media-grid">${visible.length ? visible.map(cardTemplate).join("") : `<div class="empty">No supported images or videos found in this view.</div>`}</section>
-      <section class="help"><h2>Asset management</h2><p>Uploads, replacements and deletions create GitHub commits. Changes to supported files under <code>assets/</code> are then synced to the matching folders in Cloudinary by GitHub Actions. Gallery descriptions and order are managed only for files in <code>${GALLERY_DIR}/</code>.</p></section>`;
+      <section class="help"><h2>Asset management</h2><p>Replacements and Gallery uploads or deletions create GitHub commits. Changes to supported files are synced to their matching Cloudinary folders by GitHub Actions. Gallery descriptions and order are managed only for files in <code>${GALLERY_DIR}/</code>.</p></section>`;
     root.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", onAction));
     root.querySelectorAll("[data-replace-file]").forEach((input) => input.addEventListener("change", onReplaceFile));
     root.querySelectorAll('.media-card[draggable="true"]').forEach((card) => {
       card.addEventListener("dragstart", onMediaDragStart); card.addEventListener("dragover", onMediaDragOver);
       card.addEventListener("dragleave", onMediaDragLeave); card.addEventListener("drop", onMediaDrop); card.addEventListener("dragend", onMediaDragEnd);
     });
-    document.getElementById("upload-file").addEventListener("change", onUploadFile);
     document.getElementById("folder-filter").addEventListener("change", (event) => { state.filter = event.target.value; render(); });
-    document.getElementById("upload-folder").addEventListener("change", (event) => { state.uploadDir = event.target.value; });
-    document.getElementById("asset-search").addEventListener("input", (event) => { state.search = event.target.value; const pos = event.target.selectionStart; render(); const input = document.getElementById("asset-search"); input.focus(); input.setSelectionRange(pos, pos); });
+    document.getElementById("upload-file")?.addEventListener("change", onUploadFile);
     root.querySelectorAll("[data-description]").forEach((input) => input.addEventListener("change", onDescriptionChange));
   }
 
@@ -239,6 +231,7 @@
     }
     if (!card) return;
     const path = card.dataset.name; const item = state.media.find((entry) => entry.path === path); if (!item) return;
+    if (action === "delete" && !path.startsWith(`${GALLERY_DIR}/`)) { status("Deletion is available only in Gallery folders."); return; }
     if (action === "replace") { card.querySelector("[data-replace-file]").click(); return; }
     if (action === "save-description") {
       state.busy = true; status("Saving Gallery description…"); try { await saveGalleryManifest(`Update Gallery description for ${item.name}`); status("Gallery description saved.", "good"); } catch (error) { status(`Could not save description: ${explainError(error)}`); }
@@ -263,7 +256,8 @@
     const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (!file) return;
     if (!isMedia(file.name)) { status("Choose a supported image or video format."); return; }
     if (file.size > MAX_UPLOAD_BYTES) { status("Files must be 20 MB or smaller for browser upload."); return; }
-    const name = safeFilename(file.name); const path = `${state.uploadDir}/${name}`;
+    if (!isGalleryFolder(state.filter)) { status("Uploads are available only in Gallery folders."); return; }
+    const name = safeFilename(file.name); const path = `${state.filter}/${name}`;
     if (!name || name.toLowerCase() === "gallery.json") { status("That filename cannot be used."); return; }
     if (state.media.some((item) => item.path.toLowerCase() === path.toLowerCase())) { status("A file with that name already exists in the selected folder. Choose a different name or replace the existing file."); return; }
     const description = isGalleryFile(path) ? window.prompt("Enter a description for this Gallery item:", prettyName(name)) : "";

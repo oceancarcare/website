@@ -22,7 +22,7 @@ Changes pushed to `main` are deployed by the GitHub Pages workflow.
 
 ## Assets admin
 
-Open `/admin/` on the GitHub Pages site to browse and manage supported image and video assets throughout `assets/`. Sign in with a fine-grained GitHub personal access token scoped to `oceancarcare/website`, with repository Contents read/write permission. The token stays in browser memory only. The admin supports AVIF, BMP, GIF, HEIC, HEIF, JPEG, JPG, PNG, SVG, TIF, TIFF, WEBP, MOV, MP4, M4V and WEBM, with a 20 MB browser upload limit. Replacements must keep the existing file extension. Larger files can take longer to upload and can increase page loading time. Gallery descriptions and ordering remain available for direct files in `assets/gallery/` and are stored in `assets/gallery/gallery.json`.
+Open `/admin/` on the GitHub Pages site to browse and manage supported image and video assets throughout `assets/`. Sign in with a fine-grained GitHub personal access token scoped to `oceancarcare/website`, with repository Contents read/write permission. The token stays in browser memory only. The admin lists individual asset folders without a combined all-assets view or filename search. Files outside `assets/gallery/` can only be replaced, and replacements must keep the existing extension. Gallery folders support uploads, replacements and deletion. Uploads accept AVIF, BMP, GIF, HEIC, HEIF, JPEG, JPG, PNG, SVG, TIF, TIFF, WEBP, MOV, MP4, M4V and WEBM, with a 20 MB browser upload limit. Larger files can take longer to upload and can increase page loading time. Gallery descriptions and ordering remain available for direct files in `assets/gallery/` and are stored in `assets/gallery/gallery.json`.
 
 ## Cloudinary media paths
 
