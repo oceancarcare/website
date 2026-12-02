@@ -28,9 +28,19 @@ function mediaPath(file) {
   return file.startsWith('assets/') && supported.has(path.extname(file).toLowerCase());
 }
 
+function assetRelativePath(file) {
+  return file.slice('assets/'.length).replaceAll('\\', '/');
+}
+
 function publicId(file) {
-  // Keep this in sync with cdn() in app.js, which currently uses the basename.
-  return path.basename(file, path.extname(file));
+  // Match cdn() in app.js: preserve the repository path beneath assets/.
+  const relative = assetRelativePath(file).replace(/\.[^/.]+$/, '');
+  return `home/assets/${relative}`;
+}
+
+function assetFolder(file) {
+  const directory = path.posix.dirname(assetRelativePath(file));
+  return directory === '.' ? 'home/assets' : `home/assets/${directory}`;
 }
 
 function resourceType(file) {
@@ -68,9 +78,10 @@ async function cloudinaryPost(resource, action, params, file) {
 async function upload(file) {
   const type = resourceType(file);
   const params = {
+    folder: assetFolder(file),
     invalidate: 'true',
     overwrite: 'true',
-    public_id: publicId(file),
+    public_id: path.posix.basename(file, path.posix.extname(file)),
     timestamp: Math.floor(Date.now() / 1000),
   };
   const result = await cloudinaryPost(type, 'upload', params, file);

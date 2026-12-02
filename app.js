@@ -10,14 +10,13 @@
   const html = htm.bind(h);
   const LOGO = "assets/logo.webp";
   // Media: Cloudinary is the primary source, the local /assets copy is the automatic fallback.
-  // Files are looked up on Cloudinary by file name, so assets/gallery/i-d1.webp uses the Cloudinary image "i-d1".
+  // Public IDs mirror the repository path under home/assets, e.g. assets/gallery/i-d1.webp -> home/assets/gallery/i-d1.
   // Images are delivered resized (w) with automatic format and quality (f_auto,q_auto) to keep data low.
   const CLOUD = "https://res.cloudinary.com/l9qao8sm";
   const isVid = (p) => /\.(mp4|webm|mov)$/i.test(p);
   const cdn = (p, w) => {
-    const f = p.split("/").pop();
-    if (isVid(f)) return CLOUD + "/video/upload/" + f;
-    const id = f.replace(/\.[a-z0-9]+$/i, "");
+    const id = "home/assets/" + p.replace(/^assets\//, "").replace(/\.[a-z0-9]+$/i, "");
+    if (isVid(p)) return CLOUD + "/video/upload/" + id + "." + p.split(".").pop();
     return CLOUD + "/image/upload/f_auto,q_auto" + (w ? ",w_" + w + ",c_limit" : "") + "/" + id;
   };
   const fb = (local) => (e) => {
